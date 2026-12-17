@@ -1,9 +1,11 @@
 import { createAsyncThunk, createAction } from '@reduxjs/toolkit';
 import { accounts } from '../../services/accounts.js';
+import { delay } from '../../utils/delay.js';
 
 export const loginUser = createAsyncThunk(
   'auth/loginUser',
   async ({ login, password }, { rejectWithValue }) => {
+    await delay();
     const user = accounts.find(
       (acc) => acc.login === login.trim() && acc.password === password
     );
